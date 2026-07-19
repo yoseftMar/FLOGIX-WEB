@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div id="progress-bar" style="position:fixed;top:0;left:0;height:3px;background:#d98e4a;z-index:100;width:0%;transition:width 0.1s ease;"></div>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#0e1a24;}
+  * { box-sizing: border-box; }
+  a { color:#d98e4a; text-decoration:none; }
+  a:hover { color:#eaa863; }
+  ::selection{ background:#d98e4a; color:#0e1a24; }
+  @keyframes fadeUp { from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes borderPulse { 0% { border-color: rgba(255,255,255,0.08); } 100% { border-color: rgba(217,142,74,0.35); } }
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-stagger > * { opacity:0; transform:translateY(20px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.visible.reveal-stagger > * { opacity:1; transform:translateY(0); }
+  .reveal.visible.reveal-stagger > *:nth-child(1) { transition-delay: 0.1s; }
+  .reveal.visible.reveal-stagger > *:nth-child(2) { transition-delay: 0.2s; }
+  .reveal.visible.reveal-stagger > *:nth-child(3) { transition-delay: 0.3s; }
+  .reveal.visible.reveal-stagger > *:nth-child(4) { transition-delay: 0.4s; }
+  .reveal.visible.reveal-stagger > *:nth-child(5) { transition-delay: 0.5s; }
+  .reveal.visible.reveal-stagger > *:nth-child(6) { transition-delay: 0.6s; }
+  .reveal.visible.reveal-stagger > *:nth-child(7) { transition-delay: 0.7s; }
+  .reveal.visible.reveal-stagger > *:nth-child(8) { transition-delay: 0.8s; }
+  header { transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease; background:transparent; border-bottom:1px solid transparent; }
+  header.scrolled { background:rgba(14,26,36,0.85); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.08); }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+  @media (max-width:960px){
+    .hero-grid { grid-template-columns:1fr !important; }
+    .excel-grid { grid-template-columns:1fr !important; }
+    .privacy-grid { grid-template-columns:1fr !important; }
+    .problem-grid { grid-template-columns:repeat(2,1fr) !important; }
+    .modules-grid { grid-template-columns:repeat(2,1fr) !important; }
+    .nav-links { display:none !important; }
+    .section-px { padding-left:32px !important; padding-right:32px !important; }
+    h1 { font-size:38px !important; }
+    h2 { font-size:28px !important; }
+  }
+
+  @media (max-width:640px){
+    .problem-grid { grid-template-columns:1fr !important; }
+    .modules-grid { grid-template-columns:1fr !important; }
+    .section-px { padding-left:22px !important; padding-right:22px !important; padding-top:64px !important; padding-bottom:64px !important; }
+    h1 { font-size:30px !important; }
+    h2 { font-size:23px !important; }
+    .hero-stats { gap:24px !important; }
+  }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<div style="font-family:'IBM Plex Sans',sans-serif;background:#0e1a24;color:#f2ede4;min-height:100vh;overflow-x:hidden;">
+
+
+  <!-- NAV -->
+  <header id="main-nav" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;">
+    <div style="display:flex;align-items:center;">
+      <span style="font-family:'Source Serif 4',serif;font-size:28px;font-weight:700;letter-spacing:0.2px;">Flow<span style="color:#d98e4a;">Gix</span></span>
+    </div>
+    <nav style="display:flex;align-items:center;gap:36px;">
+      <div class="nav-links" style="display:flex;align-items:center;gap:36px;">
+        <a href="#producto" style="color:#c9d4db;font-size:15px;font-weight:500;" style-hover="color:#f2ede4;">Producto</a>
+        <a href="#modulos" style="color:#c9d4db;font-size:15px;font-weight:500;" style-hover="color:#f2ede4;">Módulos</a>
+        <a href="#privacidad" style="color:#c9d4db;font-size:15px;font-weight:500;" style-hover="color:#f2ede4;">Privacidad</a>
+      </div>
+      <a href="{{ whatsappHref }}" target="_blank" rel="noopener" style="background:linear-gradient(135deg, #d98e4a, #eaa863);color:#0e1a24;padding:10px 22px;border-radius:4px;font-weight:600;font-size:15px;transition:transform .2s ease, box-shadow .2s ease;display:inline-flex;align-items:center;gap:8px;" style-hover="box-shadow:0 4px 12px rgba(217,142,74,0.4);transform:translateY(-2px);"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg> Solicitar demo</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="producto" style="position:relative;overflow:hidden;width:100%;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div style="position:absolute;inset:-50%;background:radial-gradient(circle at 40% 30%, rgba(217,142,74,0.1), transparent 40%), radial-gradient(circle at 60% 70%, rgba(22,35,47,0.8), transparent 40%);"></div>
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center, black 10%, transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center, black 10%, transparent 70%);"></div>
+    </div>
+    <div class="hero-grid section-px reveal visible" style="position:relative;padding:96px 48px 88px;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1.05fr 0.95fr;gap:64px;align-items:center;">
+    <div style="position:relative;animation:fadeUp 0.7s ease both;">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(217,142,74,0.1);border:1px solid rgba(217,142,74,0.3);color:#eaa863;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.04em;padding:6px 14px;border-radius:100px;margin-bottom:28px;">
+        SOFTWARE DE ESCRITORIO · 100% LOCAL
+      </div>
+      <h1 style="font-family:'Source Serif 4',serif;font-size:56px;font-weight:700;line-height:1.15;margin:0 0 24px;color:#f6f2ea;">
+        FlowGix <span style="background:linear-gradient(90deg, #f6f2ea, #eaa863);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Tu software de gestión financiera</span>
+      </h1>
+      <p style="font-size:19px;line-height:1.6;color:#c9d4db;margin:0 0 36px;max-width:520px;">
+        FlowGix es un software de gestión financiera para medianas y pequeñas empresas — sin dejar de sentirse tan simple como una hoja de cálculo. Registra, relaciona y proyecta tu caja sin fórmulas rotas ni sorpresas de fin de mes.
+      </p>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        <a href="{{ whatsappHref }}" target="_blank" rel="noopener" style="background:linear-gradient(135deg, #d98e4a, #eaa863);color:#0e1a24;padding:16px 32px;border-radius:4px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:10px;transition:transform .2s ease, box-shadow .2s ease;" style-hover="box-shadow:0 4px 12px rgba(217,142,74,0.4);transform:translateY(-2px);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg> Escríbenos por WhatsApp
+        </a>
+        <a href="#comparativa" style="color:#f2ede4;font-size:15px;font-weight:500;border-bottom:1px solid rgba(242,237,228,0.35);padding-bottom:2px;">Ver por qué no es solo Excel con botones ↓</a>
+      </div>
+      <div class="hero-stats" style="margin-top:48px;display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;max-width:500px;">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;text-align:center;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:#f6f2ea;">Base de datos</div>
+          <div style="font-size:12px;color:#7c8a94;margin-top:6px;line-height:1.4;">interna y estructurada</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;text-align:center;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:#f6f2ea;">100% local</div>
+          <div style="font-size:12px;color:#7c8a94;margin-top:6px;line-height:1.4;">no salen de tu máquina</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;text-align:center;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:#f6f2ea;">Windows</div>
+          <div style="font-size:12px;color:#7c8a94;margin-top:6px;line-height:1.4;">instalado sin internet</div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative;animation:fadeUp 0.9s ease 0.1s both;">
+      <div style="position:absolute;inset:-24px;background:linear-gradient(135deg, rgba(217,142,74,0.15), transparent 60%);border-radius:16px;filter:blur(20px);"></div>
+      <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);">
+        <video controls playsinline poster="./RECURSOS/video_thumbnail.jpg" style="width:100%;display:block;background:#000;cursor:pointer;">
+          <source src="./RECURSOS/flowgix_oficial_web.mp4" type="video/mp4">
+          Tu navegador no soporta la reproducción de video.
+        </video>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="section-px reveal" style="padding:100px 48px;background:#0b141b;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="max-width:640px;margin-bottom:56px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#d98e4a;letter-spacing:0.06em;margin-bottom:16px;">EL PROBLEMA</div>
+        <h2 style="font-family:'Source Serif 4',serif;font-size:36px;font-weight:600;margin:0 0 20px;color:#f6f2ea;line-height:1.25;">Así se vive hoy el control financiero en la mayoría de PYMEs peruanas</h2>
+        <p style="font-size:17px;line-height:1.65;color:#aab8c2;margin:0;">No es un problema de disciplina. Es que Excel no fue construido para esto.</p>
+      </div>
+      <div class="problem-grid reveal reveal-stagger" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;">
+        <div style="background:#0e1a24;padding:32px 28px;transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;border:1px solid transparent;position:relative;z-index:1;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:2;border-radius:12px;">
+          <div style="font-size:28px;margin-bottom:16px;">📉</div>
+          <h3 style="font-size:17px;font-weight:600;margin:0 0 10px;color:#f2ede4;">"¿Me alcanza para llegar a fin de mes?"</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#8b98a2;margin:0;">La angustia de caja es constante porque no hay visibilidad clara de lo que viene.</p>
+        </div>
+        <div style="background:#0e1a24;padding:32px 28px;transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;border:1px solid transparent;position:relative;z-index:1;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:2;border-radius:12px;">
+          <div style="font-size:28px;margin-bottom:16px;">⚠️</div>
+          <h3 style="font-size:17px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Una fórmula rota, un archivo corrupto</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#8b98a2;margin:0;">Se pone lento al crecer, y una celda mal borrada desordena todo sin que nadie lo note a tiempo.</p>
+        </div>
+        <div style="background:#0e1a24;padding:32px 28px;transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;border:1px solid transparent;position:relative;z-index:1;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:2;border-radius:12px;">
+          <div style="font-size:28px;margin-bottom:16px;">🕵️</div>
+          <h3 style="font-size:17px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Cero trazabilidad</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#8b98a2;margin:0;">Si algo cambió, no hay forma de saber quién, cuándo, ni por qué.</p>
+        </div>
+        <div style="background:#0e1a24;padding:32px 28px;transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;border:1px solid transparent;position:relative;z-index:1;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:2;border-radius:12px;">
+          <div style="font-size:28px;margin-bottom:16px;">🧩</div>
+          <h3 style="font-size:17px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Todo vive desconectado</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#8b98a2;margin:0;">Planilla, facturas y préstamos en archivos separados — nada se relaciona, todo se cuadra a mano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXCEL NO ES UNA BASE DE DATOS -->
+  <section class="section-px reveal" style="padding:110px 48px;max-width:1300px;margin:0 auto;">
+    <div class="excel-grid" style="display:grid;grid-template-columns:0.75fr 1.25fr;gap:56px;align-items:center;">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#d98e4a;letter-spacing:0.06em;margin-bottom:16px;">BASE DE DATOS INTEGRADA</div>
+        <h2 style="font-family:'Source Serif 4',serif;font-size:36px;font-weight:600;margin:0 0 24px;color:#f6f2ea;line-height:1.22;">Base de datos integrada</h2>
+        <p style="font-size:16px;line-height:1.7;color:#aab8c2;margin:0 0 16px;">
+          Gestionar todo tu negocio únicamente en Excel se vuelve lento y frágil a medida que creces. FlowGix soluciona esto centralizando tu información en una base de datos robusta, estructurada e interconectada.
+        </p>
+        <p style="font-size:16px;line-height:1.7;color:#aab8c2;margin:0;">
+          Sin embargo, sabemos que Excel es una herramienta sumamente versátil, por lo que lo convertimos en el complemento perfecto. Cada módulo de FlowGix te permite exportar plantillas, trabajar tus datos en Excel con total libertad y volver a importarlos al sistema fácilmente. Así, tú disfrutas de la flexibilidad de Excel, mientras FlowGix se encarga de garantizar el registro, el orden y la absoluta integridad de tus datos financieros.
+        </p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;">
+        <div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);">
+          <img src="./RECURSOS/imagen2.png" alt="FlowGix - Base de datos integrada" style="width:100%;display:block;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULOS -->
+  <section id="modulos" class="section-px reveal" style="padding:110px 48px;background:#0b141b;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:1280px;margin:0 auto;">
+      <div style="max-width:640px;margin-bottom:56px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#d98e4a;letter-spacing:0.06em;margin-bottom:16px;">MÓDULOS</div>
+        <h2 style="font-family:'Source Serif 4',serif;font-size:36px;font-weight:600;margin:0 0 20px;color:#f6f2ea;line-height:1.25;">Todo lo que hoy manejas suelto, en un solo sistema que ya funciona</h2>
+      </div>
+      <div class="modules-grid reveal reveal-stagger" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+        <div style="background:#16232f;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:28px 26px;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="font-size:22px;">🏦</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;">TRANSACCIONES</div>
+          </div>
+          <h3 style="font-size:16.5px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Registra tus movimientos</h3>
+          <p style="font-size:14px;line-height:1.6;color:#8b98a2;margin:0;">Registra tus ingresos y egresos de forma rápida y mantén tu flujo de caja actualizado en todo momento.</p>
+        </div>
+        <div style="background:#16232f;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:28px 26px;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="font-size:22px;">👥</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;">NÓMINA</div>
+          </div>
+          <h3 style="font-size:16.5px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Pago de personal</h3>
+          <p style="font-size:14px;line-height:1.6;color:#8b98a2;margin:0;">Organiza y controla el pago a tus trabajadores de manera estructurada y centralizada.</p>
+        </div>
+        <div style="background:#16232f;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:28px 26px;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="font-size:22px;">🧾</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;">FACTURAS</div>
+          </div>
+          <h3 style="font-size:16.5px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Control de cobranzas</h3>
+          <p style="font-size:14px;line-height:1.6;color:#8b98a2;margin:0;">Registra tus facturas emitidas y haz seguimiento constante de lo que te deben tus clientes.</p>
+        </div>
+        <div style="background:#16232f;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:28px 26px;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="font-size:22px;">🤝</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;">PRÉSTAMOS</div>
+          </div>
+          <h3 style="font-size:16.5px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Gestión de deuda</h3>
+          <p style="font-size:14px;line-height:1.6;color:#8b98a2;margin:0;">Lleva el control detallado del dinero que te prestan y del dinero que prestas a terceros.</p>
+        </div>
+        <div style="background:#16232f;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:28px 26px;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="font-size:22px;">🗓️</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;">PLAN MENSUAL</div>
+          </div>
+          <h3 style="font-size:16.5px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Gastos extraordinarios</h3>
+          <p style="font-size:14px;line-height:1.6;color:#8b98a2;margin:0;">Programa y controla aquellos gastos puntuales que no ocurren todos los meses.</p>
+        </div>
+        <div style="background:#16232f;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:28px 26px;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="font-size:22px;">🚦</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;">SEMÁFORO FINANCIERO</div>
+          </div>
+          <h3 style="font-size:16.5px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Alertas de liquidez</h3>
+          <p style="font-size:14px;line-height:1.6;color:#8b98a2;margin:0;">Recibe avisos en verde, amarillo o rojo para anticipar meses difíciles y tener el tiempo de reacción necesario.</p>
+        </div>
+        <div style="background:#16232f;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:28px 26px;transition:transform .25s ease, border-color .25s ease;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="font-size:22px;">📈</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;">PROYECCIÓN DE ESTADO</div>
+          </div>
+          <h3 style="font-size:16.5px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Proyección de flujo a futuro</h3>
+          <p style="font-size:14px;line-height:1.6;color:#8b98a2;margin:0;">Calcula tu saldo a futuro de forma automática utilizando tus cuentas por cobrar, cuentas por pagar y gastos fijos planificados.</p>
+        </div>
+        <div style="background:#16232f;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:28px 26px;transition:transform .25s ease, border-color .25s ease;" style-hover="transform:translateY(-4px);border-color:rgba(217,142,74,0.35);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="font-size:22px;">🔮</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;">SIMULACIÓN DE ESTADO</div>
+          </div>
+          <h3 style="font-size:16.5px;font-weight:600;margin:0 0 10px;color:#f2ede4;">Simulación de escenarios</h3>
+          <p style="font-size:14px;line-height:1.6;color:#8b98a2;margin:0;">Crea escenarios hipotéticos (como contratar personal o comprar equipos) para ver cómo impactarían en tu caja sin afectar tus datos reales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACIDAD -->
+  <section id="privacidad" class="section-px reveal" style="padding:110px 48px;max-width:1300px;margin:0 auto;">
+    <div class="privacy-grid" style="display:grid;grid-template-columns:0.75fr 1.25fr;gap:56px;align-items:center;">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#d98e4a;letter-spacing:0.06em;margin-bottom:16px;">PRIVACIDAD Y LOCAL-FIRST</div>
+        <h2 style="font-family:'Source Serif 4',serif;font-size:36px;font-weight:600;margin:0 0 24px;color:#f6f2ea;line-height:1.22;">Tus datos nunca salen de tu computadora</h2>
+        <p style="font-size:17px;line-height:1.7;color:#c9d4db;margin:0 0 20px;">
+          FlowGix es un software de escritorio instalado localmente en tu equipo — no una app web donde tus números financieros viajan a un servidor de terceros que no controlas.
+        </p>
+        <p style="font-size:17px;line-height:1.7;color:#c9d4db;margin:0 0 32px;">
+          Incluso el asistente de IA local ("Gixia"), que responde preguntas sobre tu caja en lenguaje natural, corre en tu propia máquina — sin conexión a servidores externos. Es un módulo adicional, no el centro del producto: si tu equipo necesita un campo o una función específica alrededor de él, escríbenos y lo evaluamos contigo.
+        </p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;background:#16232f;border:1px solid rgba(255,255,255,0.08);padding:10px 16px;border-radius:100px;font-size:13.5px;color:#c9d4db;">Sin nube obligatoria</div>
+          <div style="display:flex;align-items:center;gap:8px;background:#16232f;border:1px solid rgba(255,255,255,0.08);padding:10px 16px;border-radius:100px;font-size:13.5px;color:#c9d4db;">Instalación en tu equipo</div>
+          <div style="display:flex;align-items:center;gap:8px;background:#16232f;border:1px solid rgba(255,255,255,0.08);padding:10px 16px;border-radius:100px;font-size:13.5px;color:#c9d4db;">IA local, sin envío de datos</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;">
+        <div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);">
+          <img src="./RECURSOS/flowgixlocal.png" alt="Privacidad Local FlowGix" style="width:100%;display:block;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- COMPARATIVA -->
+  <section id="comparativa" class="section-px reveal" style="padding:110px 48px;max-width:1080px;margin:0 auto;">
+    <div style="max-width:640px;margin-bottom:48px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#d98e4a;letter-spacing:0.06em;margin-bottom:16px;">COMPARATIVA</div>
+      <h2 style="font-family:'Source Serif 4',serif;font-size:36px;font-weight:600;margin:0 0 16px;color:#f6f2ea;line-height:1.25;">Excel vs. FlowGix</h2>
+      <p style="font-size:16px;color:#8b98a2;margin:0;">No competimos contra un ERP corporativo. Competimos contra la hoja de cálculo que ya usas.</p>
+    </div>
+    <div class="table-wrap reveal reveal-stagger" style="border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow-x:auto;">
+      <div style="min-width:560px;display:grid;grid-template-columns:1.3fr 1fr 1fr;background:#16232f;">
+        <div style="padding:18px 24px;font-size:13px;color:#7c8a94;font-family:'IBM Plex Mono',monospace;">CRITERIO</div>
+        <div style="padding:18px 24px;font-size:14px;color:#c9d4db;font-weight:600;border-left:1px solid rgba(255,255,255,0.08);">Excel</div>
+        <div style="padding:18px 24px;font-size:14px;color:#eaa863;font-weight:600;border-left:1px solid rgba(217,142,74,0.2);border-right:1px solid rgba(217,142,74,0.2);border-top:1px solid rgba(217,142,74,0.2);background:rgba(217,142,74,0.05);border-top-left-radius:6px;border-top-right-radius:6px;margin-top:-1px;">FlowGix</div>
+      </div>
+      <div style="min-width:560px;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:1px solid rgba(255,255,255,0.06);">
+        <div style="padding:18px 24px;font-size:14.5px;color:#f2ede4;">Estructura de datos</div>
+        <div style="padding:18px 24px;font-size:14px;color:#7c8a94;border-left:1px solid rgba(255,255,255,0.06);">✗ Hojas y fórmulas sueltas</div>
+        <div style="padding:18px 24px;font-size:14px;color:#c9d4db;border-left:1px solid rgba(217,142,74,0.2);border-right:1px solid rgba(217,142,74,0.2);background:rgba(217,142,74,0.05);"><span style="color:#eaa863;">✓</span> Base de datos relacional estructurada</div>
+      </div>
+      <div style="min-width:560px;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015);">
+        <div style="padding:18px 24px;font-size:14.5px;color:#f2ede4;">Historial de cambios</div>
+        <div style="padding:18px 24px;font-size:14px;color:#7c8a94;border-left:1px solid rgba(255,255,255,0.06);">✗ No existe</div>
+        <div style="padding:18px 24px;font-size:14px;color:#c9d4db;border-left:1px solid rgba(217,142,74,0.2);border-right:1px solid rgba(217,142,74,0.2);background:rgba(217,142,74,0.05);"><span style="color:#eaa863;">✓</span> Auditoría de quién, cuándo y qué cambió</div>
+      </div>
+      <div style="min-width:560px;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:1px solid rgba(255,255,255,0.06);">
+        <div style="padding:18px 24px;font-size:14.5px;color:#f2ede4;">Relación entre módulos</div>
+        <div style="padding:18px 24px;font-size:14px;color:#7c8a94;border-left:1px solid rgba(255,255,255,0.06);">✗ Se cuadra todo a mano</div>
+        <div style="padding:18px 24px;font-size:14px;color:#c9d4db;border-left:1px solid rgba(217,142,74,0.2);border-right:1px solid rgba(217,142,74,0.2);background:rgba(217,142,74,0.05);"><span style="color:#eaa863;">✓</span> Transacciones, nómina, facturas y préstamos conectados entre sí</div>
+      </div>
+      <div style="min-width:560px;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015);">
+        <div style="padding:18px 24px;font-size:14.5px;color:#f2ede4;">Detección de duplicados</div>
+        <div style="padding:18px 24px;font-size:14px;color:#7c8a94;border-left:1px solid rgba(255,255,255,0.06);">✗ Manual, si alguien se da cuenta</div>
+        <div style="padding:18px 24px;font-size:14px;color:#c9d4db;border-left:1px solid rgba(217,142,74,0.2);border-right:1px solid rgba(217,142,74,0.2);background:rgba(217,142,74,0.05);"><span style="color:#eaa863;">✓</span> Automática</div>
+      </div>
+      <div style="min-width:560px;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:1px solid rgba(255,255,255,0.06);">
+        <div style="padding:18px 24px;font-size:14.5px;color:#f2ede4;">Proyección de caja</div>
+        <div style="padding:18px 24px;font-size:14px;color:#7c8a94;border-left:1px solid rgba(255,255,255,0.06);">✗ Estimaciones manuales</div>
+        <div style="padding:18px 24px;font-size:14px;color:#c9d4db;border-left:1px solid rgba(217,142,74,0.2);border-right:1px solid rgba(217,142,74,0.2);background:rgba(217,142,74,0.05);"><span style="color:#eaa863;">✓</span> Semáforo mes a mes con datos reales de facturas y gastos</div>
+      </div>
+      <div style="min-width:560px;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015);">
+        <div style="padding:18px 24px;font-size:14.5px;color:#f2ede4;">Dónde viven tus datos</div>
+        <div style="padding:18px 24px;font-size:14px;color:#7c8a94;border-left:1px solid rgba(255,255,255,0.06);">✗ Archivo local o en la nube de un tercero</div>
+        <div style="padding:18px 24px;font-size:14px;color:#c9d4db;border-left:1px solid rgba(217,142,74,0.2);border-right:1px solid rgba(217,142,74,0.2);background:rgba(217,142,74,0.05);"><span style="color:#eaa863;">✓</span> Siempre en tu computadora</div>
+      </div>
+      <div style="min-width:560px;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:1px solid rgba(255,255,255,0.06);">
+        <div style="padding:18px 24px;font-size:14.5px;color:#f2ede4;">Al crecer el negocio</div>
+        <div style="padding:18px 24px;font-size:14px;color:#7c8a94;border-left:1px solid rgba(255,255,255,0.06);">✗ Se vuelve lento y frágil</div>
+        <div style="padding:18px 24px;font-size:14px;color:#c9d4db;border-left:1px solid rgba(217,142,74,0.2);border-right:1px solid rgba(217,142,74,0.2);border-bottom:1px solid rgba(217,142,74,0.2);background:rgba(217,142,74,0.05);border-bottom-left-radius:6px;border-bottom-right-radius:6px;"><span style="color:#eaa863;">✓</span> Diseñado para escalar con más registros</div>
+      </div>
+    </div>
+  </section>
+  </section>
+
+  <!-- PLANES -->
+  <section id="planes" class="section-px reveal" style="padding:110px 48px;max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:64px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#d98e4a;letter-spacing:0.06em;margin-bottom:16px;">ELIGE TU PLAN</div>
+      <h2 style="font-family:'Source Serif 4',serif;font-size:40px;font-weight:600;margin:0 0 16px;color:#f6f2ea;">Licencia de por vida. Sin suscripciones.</h2>
+      <p style="font-size:17px;color:#aab8c2;margin:0;">Dos opciones diseñadas para el nivel de control que necesita tu empresa.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:800px;margin:0 auto;">
+      <!-- PLAN PROFESIONAL -->
+      <div style="background:linear-gradient(180deg, #16232f, #12202b);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:40px;display:flex;flex-direction:column;">
+        <div style="font-family:'Source Serif 4',serif;font-size:28px;font-weight:600;color:#f6f2ea;margin-bottom:12px;">Profesional</div>
+        <p style="font-size:14.5px;color:#aab8c2;margin:0 0 32px;line-height:1.6;">Para empresas que necesitan ordenar y proyectar su futuro financiero.</p>
+        
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;margin-bottom:20px;font-weight:600;">SOFTWARE INCLUIDO</div>
+        <ul style="list-style:none;padding:0;margin:0 0 40px;flex-grow:1;display:flex;flex-direction:column;gap:12px;font-size:14.5px;color:#c9d4db;">
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Resumen Ejecutivo (Home)</li>
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Gestión de ingresos y egresos</li>
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Gastos fijos, nómina y facturas</li>
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Importar historial desde Excel</li>
+          <li style="display:flex;gap:12px;font-weight:600;color:#f2ede4;"><span style="color:#d98e4a;">✓</span> Préstamos socios ↔ empresa</li>
+          <li style="display:flex;gap:12px;font-weight:600;color:#f2ede4;"><span style="color:#d98e4a;">✓</span> Plan mensual editable</li>
+          <li style="display:flex;gap:12px;font-weight:600;color:#f2ede4;"><span style="color:#d98e4a;">✓</span> Proyección financiera gráfica</li>
+        </ul>
+        <a href="#contacto" style="display:block;text-align:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#f2ede4;padding:14px;border-radius:6px;font-weight:500;text-decoration:none;transition:background .2s ease;" style-hover="background:rgba(255,255,255,0.08);">Cotizar este plan</a>
+      </div>
+
+      <!-- PLAN PREMIUM -->
+      <div style="background:rgba(217,142,74,0.03);border:1px solid rgba(217,142,74,0.4);border-radius:16px;padding:40px;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 40px rgba(0,0,0,0.4);">
+        <div style="position:absolute;top:-12px;right:24px;background:linear-gradient(135deg, #d98e4a, #eaa863);color:#0e1a24;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px;">LA MEJOR OPCIÓN</div>
+        <div style="font-family:'Source Serif 4',serif;font-size:28px;font-weight:600;color:#f6f2ea;margin-bottom:12px;">Premium</div>
+        <p style="font-size:14.5px;color:#aab8c2;margin:0 0 32px;line-height:1.6;">Para empresas consolidadas, con múltiples socios y necesidad de control total.</p>
+        
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7c8a94;letter-spacing:0.04em;margin-bottom:20px;font-weight:600;">SOFTWARE INCLUIDO</div>
+        <ul style="list-style:none;padding:0;margin:0 0 40px;flex-grow:1;display:flex;flex-direction:column;gap:12px;font-size:14.5px;color:#c9d4db;">
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Resumen Ejecutivo (Home)</li>
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Gestión de ingresos y egresos</li>
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Gastos fijos, nómina y facturas</li>
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Importar historial desde Excel</li>
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Préstamos socios ↔ empresa</li>
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Plan mensual editable</li>
+          <li style="display:flex;gap:12px;"><span style="color:#d98e4a;">✓</span> Proyección financiera gráfica</li>
+          <li style="display:flex;gap:12px;font-weight:600;color:#f2ede4;"><span style="color:#d98e4a;">✓</span> INTELIGENCIA ARTIFICIAL (Gixia)</li>
+          <li style="display:flex;gap:12px;font-weight:600;color:#f2ede4;"><span style="color:#d98e4a;">✓</span> Usuarios ILIMITADOS con roles</li>
+          <li style="display:flex;gap:12px;font-weight:600;color:#f2ede4;"><span style="color:#d98e4a;">✓</span> Historial de Auditoría (tracking)</li>
+          <li style="display:flex;gap:12px;font-weight:600;color:#f2ede4;"><span style="color:#d98e4a;">✓</span> Simulador de Escenarios</li>
+          <li style="display:flex;gap:12px;font-weight:600;color:#f2ede4;"><span style="color:#d98e4a;">✓</span> Generación Reporte Gerencial</li>
+        </ul>
+        <a href="#contacto" style="display:block;text-align:center;background:linear-gradient(135deg, #d98e4a, #eaa863);color:#0e1a24;padding:14px;border-radius:6px;font-weight:600;text-decoration:none;transition:transform .2s ease;">Cotizar este plan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="contacto" class="section-px reveal" style="padding:120px 48px;text-align:center;background:linear-gradient(180deg, #0e1a24, #0b141b);border-top:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:680px;margin:0 auto;">
+      <p style="font-size:17px;line-height:1.7;color:#aab8c2;margin:0 0 40px;">
+        Somos un equipo independiente de especialistas. Si necesitas adaptar el sistema a tus requerimientos, lo hacemos posible.
+      </p>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#d98e4a;letter-spacing:0.06em;margin-bottom:16px;">SOLICITA FLOWGIX</div>
+      <h2 style="font-family:'Source Serif 4',serif;font-size:38px;font-weight:600;margin:0 0 20px;color:#f6f2ea;line-height:1.25;">¿Interesado en probarlo?</h2>
+      <p style="font-size:17px;line-height:1.7;color:#aab8c2;margin:0 0 40px;">
+        Solicítalo directamente al WhatsApp o escríbenos a <strong>flowgixventasysoporte@gmail.com</strong> y te responderemos de inmediato.
+      </p>
+      <a href="{{ whatsappHref }}" target="_blank" rel="noopener" style="background:linear-gradient(135deg, #d98e4a, #eaa863);color:#0e1a24;padding:18px 40px;border-radius:4px;font-weight:600;font-size:17px;display:inline-flex;align-items:center;gap:10px;transition:transform .2s ease, box-shadow .2s ease;" style-hover="box-shadow:0 4px 12px rgba(217,142,74,0.4);transform:translateY(-2px);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg> Solicitar por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding:40px 48px;border-top:1px solid rgba(255,255,255,0.06);text-align:center;">
+    <div style="font-family:'Source Serif 4',serif;font-size:18px;font-weight:600;color:#f2ede4;margin-bottom:8px;">FlowGix</div>
+    <p style="font-size:14px;color:#7c8a94;margin:0 0 16px;line-height:1.6;">Software de gestión financiera para medianas y pequeñas empresas.</p>
+    <div style="font-size:12.5px;color:#5f6d76;font-family:'IBM Plex Mono',monospace;">© 2026 FlowGix. Todos los derechos reservados.</div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+
+    window.addEventListener('scroll', () => {
+      let scroll = window.scrollY;
+      let docHeight = document.body.offsetHeight - window.innerHeight;
+      let progress = document.getElementById('progress-bar');
+      if (progress) progress.style.width = (scroll / docHeight * 100) + '%';
+      
+      let header = document.getElementById('main-nav');
+      if (header) {
+        if (scroll > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+    });
+  }
+  renderVals() {
+    const phone = "51949539807"; // Número real de WhatsApp
+    const msg = encodeURIComponent("Hola, quiero saber más sobre FlowGix");
+    return { whatsappHref: `https://wa.me/${phone}?text=${msg}` };
+  }
+}
+</script>
+</body>
+</html>
